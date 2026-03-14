@@ -1,0 +1,10 @@
+.post{
+    display: flex;
+    flex-direction: column;
+    gap: 11px 0;
+}
+
+.post__title{
+    font-size: 17px;
+    font-weight: 500;
+}

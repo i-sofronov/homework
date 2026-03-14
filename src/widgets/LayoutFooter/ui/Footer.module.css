@@ -1,0 +1,15 @@
+.footer{
+    padding:12px 0;
+    width: 100%;
+}
+
+.footer__body{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.footer__text{
+    font-size: 14px;
+    opacity: .67;
+}

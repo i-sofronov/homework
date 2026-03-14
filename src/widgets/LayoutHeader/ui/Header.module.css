@@ -1,0 +1,11 @@
+.header{
+    width: 100%;
+    padding: 12px 0;
+}
+.header__content{
+}
+.nav{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}

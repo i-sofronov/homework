@@ -9,16 +9,20 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --bg-color: #ffffff;
+  --text-color: #151515;
+  --primary-color: #646cff;
+  --border-color: #f1f1f1;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+body.dark{
+  --bg-color: #151515;
+  --text-color: #f1f1f1;
+  --primary-color: #bb86fc;
+  --border-color: #222222;
 }
-a:hover {
-  color: #535bf2;
-}
+
 
 body {
   margin: 0;
@@ -27,8 +31,19 @@ body {
   min-height: 100vh;
 }
 
+a {
+  font-weight: 500;
+  color: var(--primary-color);
+  text-decoration: inherit;
+}
+
 #root{
   width: 100%;
+}
+
+#app{
+  background-color: var(--bg-color);
+  color:var(--text-color)
 }
 
 h1 {
@@ -38,19 +53,12 @@ h1 {
 
 button {
   border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
+  border: 1px solid var(--border-color);
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 400;
   font-family: inherit;
-  background-color: #1a1a1a;
+  background-color: var(--bg-color);
+  color: var(--text-color);
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
 }

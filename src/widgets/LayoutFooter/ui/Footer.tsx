@@ -5,7 +5,7 @@ export const Footer = () => {
         <footer className={styles.footer}>
             <div className="footer__content">
                 <div className={styles.footer__body}>
-                    <span className={styles.footer__text}>Домашнее задание №1</span>
+                    <span className={styles.footer__text}>Домашнее задание №2</span>
                 </div>
             </div>
         </footer>

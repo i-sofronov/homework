@@ -1,6 +1,7 @@
 import {PostCard} from "../../../entities/post/ui/PostCard.tsx";
 import type {Post} from "../../../entities/post/types.ts";
 import styles from "./PostList.module.css"
+import {Fragment} from "react";
 
 export const PostList = () => {
     const posts:Post[] = [
@@ -25,11 +26,13 @@ export const PostList = () => {
         <div className={styles.posts}>
             {
                 posts.map(post => (
-                    <PostCard
-                        id={post.id}
-                        title={post.title}
-                        text={post.text}
-                    ></PostCard>
+                    <Fragment key={post.id}>
+                        <PostCard
+                            id={post.id}
+                            title={post.title}
+                            text={post.text}
+                        ></PostCard>
+                    </Fragment>
                 ))
             }
         </div>

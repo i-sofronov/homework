@@ -1,0 +1,10 @@
+.filter{
+    width: calc(100% / 3 - 7px);
+    min-width: 200px;
+}
+
+.filter__title{
+    font-size: 13px;
+    margin-bottom: 10px;
+
+}

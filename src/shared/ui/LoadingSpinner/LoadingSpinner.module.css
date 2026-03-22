@@ -1,0 +1,29 @@
+.spinner{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    lefT:0; top:0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+}
+.spinner::after {
+    content: "";
+    width: 21px;
+    height: 21px;
+    border: 2px solid transparent;
+    border-top-color: var(--text-color);
+    border-radius: 50%;
+    animation: button-loading-spinner 1s ease infinite;
+}
+
+@keyframes button-loading-spinner {
+    from {
+        transform: rotate(0turn);
+    }
+
+    to {
+        transform: rotate(1turn);
+    }
+}

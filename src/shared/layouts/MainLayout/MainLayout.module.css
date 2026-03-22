@@ -16,4 +16,10 @@
 
 .main{
     flex: 1 1 auto;
+    padding: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    height: calc(100vh - 145px);
+    overflow-y: auto;
+    overflow-x: hidden;
 }

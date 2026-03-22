@@ -1,19 +1,21 @@
-import './App.css'
 import {MainLayout} from "../shared/layouts/MainLayout/MainLayout.tsx";
-import {Header} from "../widgets/LayoutHeader/ui/Header.tsx";
-import {Footer} from "../widgets/LayoutFooter/ui/Footer.tsx";
-import {PostList} from "../widgets/PostList/ui/PostList.tsx";
+import PostList from "../widgets/PostList/ui/PostList.tsx";
 import {ThemeProvider} from "../shared/lib/theme/ThemeProvider.tsx";
+import {NotificationProvider} from "../shared/lib/notification/NotificationProvider.tsx";
+import {NotificationContainer} from "../shared/ui/Notification/NotificationContainer.tsx";
 
 function App() {
     return (
         <ThemeProvider>
-            <MainLayout
-                header={Header()}
-                footer={Footer()}
-                postList={PostList()}
-            >
-            </MainLayout>
+            <NotificationProvider>
+                <MainLayout
+                    postList={<PostList/>}
+                >
+                </MainLayout>
+
+                <NotificationContainer></NotificationContainer>
+
+            </NotificationProvider>
         </ThemeProvider>
     )
 }

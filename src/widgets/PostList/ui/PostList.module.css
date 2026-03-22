@@ -1,5 +1,46 @@
 .posts{
     display: flex;
-    flex-direction: column;
     gap: 21px 0;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+.filter{
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    border:1px solid var(--border-color);
+    width: 100%;
+    padding: 12px;
+}
+
+
+.filter__header{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter__content{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.filter__title{
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.filter__body{
+    display: flex;
+    flex-direction: column;
+}
+
+.empty{
+    font-size: 14px;
+    font-weight: 400;
+    opacity: .67;
+    padding: 6px;
 }

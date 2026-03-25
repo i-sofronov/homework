@@ -3,6 +3,7 @@ import {ThemeSwitcher} from "../../../features/ThemeSwitcher/ui/ThemeSwitcher.ts
 import {useState} from "react";
 import {Modal} from "../../../shared/ui/Modal/Modal.tsx";
 import {Button} from "../../../shared/ui/Button/Button.tsx";
+import {Link} from "react-router-dom";
 
 export const Header = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -13,7 +14,7 @@ export const Header = () => {
                 <div className={styles.header__body}>
                     <div className={`header__nav ${styles.nav}`}>
                         <div className="nav__item">
-                            <a href="#" className="nav__link">Посты</a>
+                            <Link to={'/'} className="nav__link">Посты</Link>
                         </div>
                     </div>
                     <div className="header__theme">

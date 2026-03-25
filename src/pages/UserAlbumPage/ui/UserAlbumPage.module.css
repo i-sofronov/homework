@@ -1,0 +1,10 @@
+.albums{
+    display: flex;
+    gap: 20px;
+}
+
+.albums__list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}

@@ -3,9 +3,9 @@ import styles from "./PostCard.module.css"
 import {Button} from "../../../shared/ui/Button/Button.tsx";
 import {useState} from "react";
 import CommentList from "../../../widgets/CommentList/ui/CommentList.tsx";
+import {Link} from "react-router-dom";
 
-export const PostCard = (props: Post) => {
-    const {id, title, body} = props;
+export const PostCard = ({id, title, body, userId}: Post) => {
 
     const [commentsOpen, setCommentsOpen] = useState(false);
 
@@ -15,9 +15,11 @@ export const PostCard = (props: Post) => {
         <div className={styles.post} id={String(id)}>
             <div className={styles.post__content}>
                 <div className={styles.post__head}>
-                    <div className={styles.post__title}>
+                    <Link to={'/posts/' + id} className={styles.post__title}>
                         {title}
-                    </div>
+                    </Link>
+
+                    <Link to={'/users/' + userId + '/posts'} className={styles.post__link}>Пользователь</Link>
                 </div>
                 <div className={styles.post__body}>
                     <p className={styles.post__text}>
@@ -31,7 +33,7 @@ export const PostCard = (props: Post) => {
                             {commentsOpen ? 'Скрыть комментарии' : 'Показать комментарии'}
                         </Button>
 
-                        <CommentList postId={id} isOpen={commentsOpen}/>
+                        {commentsOpen && <CommentList postId={id}/>}
                     </div>
                 </div>
             </div>

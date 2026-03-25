@@ -1,0 +1,10 @@
+.todo{
+    display: flex;
+    gap: 20px;
+}
+
+.todo__list{
+    display: flex;
+    flex-direction: column;
+    gap: 21px 0;
+}

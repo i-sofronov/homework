@@ -2,10 +2,9 @@ import {PostCard} from "../../../entities/post/ui/PostCard.tsx";
 import type {Post} from "../../../entities/post/model/types.ts";
 import styles from "./PostList.module.css"
 import {Fragment, useCallback, useMemo, useState} from "react";
-import {withLoading} from "../../../shared/lib/hoc/withLoading.tsx";
-import {fetchPosts} from "../../../entities/post/api/fetchPosts.ts";
 import {filterByLength} from "../../../features/PostLengthFilter/lib/filterByLength.ts";
 import {PostLengthFilter} from "../../../features/PostLengthFilter/ui/PostLengthFilter.tsx";
+import {EmptyListSign} from "../../../shared/ui/EmptyListSign/EmptyListSign.tsx";
 
 interface PostListProps {
     data: Post[] | null;
@@ -13,7 +12,7 @@ interface PostListProps {
     error?: Error | null;
 }
 
-const PostList = ({ data }: PostListProps ) => {
+export const PostList = ({ data }: PostListProps ) => {
     const [minLength, setMinLength] = useState(0);
 
     const filteredPosts = useMemo(() => {
@@ -48,16 +47,12 @@ const PostList = ({ data }: PostListProps ) => {
                     filteredPosts.map(post => (
                         <Fragment key={post.id}>
                             <PostCard
-                                id={post.id}
-                                title={post.title}
-                                body={post.body}
+                                {...post}
                             ></PostCard>
                         </Fragment>
                     ))
-                : <div className={styles.empty}> <p>Список постов пуст</p> </div>
+                : <EmptyListSign sign={'Список пуст'}></EmptyListSign>
             }
         </div>
     )
 }
-
-export default withLoading(PostList, fetchPosts)

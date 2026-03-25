@@ -9,12 +9,10 @@ interface WithLoadingProps<T> {
 }
 
 type FetchDataFn<P, T> = (props: P) => Promise<T[]>;
-type ShouldLoadFn<P> = (props: P) => boolean;
 
 export function withLoading<T, P>(
     WrappedComponent: ComponentType<P & WithLoadingProps<T>>,
     fetchData: FetchDataFn<Omit<P, keyof WithLoadingProps<T>>, T>,
-    shouldLoad?: ShouldLoadFn<Omit<P, keyof WithLoadingProps<T>>>
 ) {
     return (props: Omit<P, keyof WithLoadingProps<T>>) => {
         const [isLoading, setLoading] = useState(false);
@@ -25,8 +23,6 @@ export function withLoading<T, P>(
         const notificationShown = useRef(false);
 
         const fetchDataCallback = useCallback(() => {
-            if (typeof shouldLoad === 'function' && !shouldLoad(props)) return;
-
             setLoading(true)
 
             fetchData(props)
@@ -39,7 +35,7 @@ export function withLoading<T, P>(
                     setLoading(false);
                 })
                 .finally(() => setLoading(false));
-        }, [fetchData, props, shouldLoad]);
+        }, [fetchData, props]);
 
         useEffect(() => {
             fetchDataCallback();

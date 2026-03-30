@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { fetchPosts, fetchPostsByUserId } from '../../../../entities/post/api/fetchPosts.ts';
+import { postsApi, fetchPostsByUserId } from '../../../../entities/post/api/postsApi.ts';
 import type { Post } from '../../../../entities/post/model/types.ts';
 import {useParams} from "react-router-dom";
 
@@ -20,7 +20,7 @@ export const usePosts = (userId?: number) => {
         setLoading(true);
         const fetchPromise = currentUserId !== undefined
             ? fetchPostsByUserId(currentUserId)
-            : fetchPosts();
+            : postsApi();
 
         fetchPromise
             .then(posts => {

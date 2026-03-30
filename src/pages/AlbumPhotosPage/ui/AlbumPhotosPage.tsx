@@ -1,62 +1,37 @@
-import {useParams} from "react-router-dom";
-import {useCallback, useEffect, useRef, useState} from "react";
+import { useParams } from 'react-router-dom';
+import { useGetPhotosByAlbumIdQuery } from '../../../entities/photos/api/photosApi';
+import { AlbumPhoto } from '../../../entities/photos/ui/AlbumPhoto';
+import { LoadingSpinner } from '../../../shared/ui/LoadingSpinner/LoadingSpinner';
+import { EmptyListSign } from '../../../shared/ui/EmptyListSign/EmptyListSign';
+import styles from './AlbumPhotosPage.module.css';
 import {useNotification} from "../../../shared/lib/notification/useNotification.ts";
-import {fetchAlbums} from "../../../entities/albums/api/fetchAlbums.ts";
-import {LoadingSpinner} from "../../../shared/ui/LoadingSpinner/LoadingSpinner.tsx";
-import styles from "./AlbumPhotosPage.module.css";
-import type {Photo} from "../../../entities/photos/model/types.ts";
-import {fetchPhotos} from "../../../entities/photos/api/fetchPhotos.ts";
-import {AlbumPhoto} from "../../../entities/photos/ui/AlbumPhoto.tsx";
-import {EmptyListSign} from "../../../shared/ui/EmptyListSign/EmptyListSign.tsx";
+import {useEffect, useRef} from "react";
 
-export const AlbumPhotosPage = ()=> {
-    const params = useParams<{ albumId: string }>();
-    const albumId = Number(params.albumId)
-
-    const [isLoading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
-    const [data, setData] = useState<Photo[]>([]);
-
-    const notificationShown = useRef(false);
+export const AlbumPhotosPage = () => {
+    const { albumId } = useParams<{ albumId: string }>();
+    const { data: photos, isLoading, error } = useGetPhotosByAlbumIdQuery(Number(albumId));
     const { showNotification } = useNotification();
-
-    const fetchDataCallback = useCallback(() => {
-        setLoading(true)
-
-        fetchPhotos(albumId)
-            .then((result) => {
-                setData(result);
-                setLoading(false);
-            })
-            .catch(() => {
-                setError('Ошибка! Невозможно загрузить данные');
-                setLoading(false);
-            })
-            .finally(() => setLoading(false));
-    }, [fetchAlbums, albumId]);
+    const errorShown = useRef(false);
 
     useEffect(() => {
-        fetchDataCallback();
-    }, [fetchDataCallback]);
-
-    useEffect(() => {
-        if (error && !notificationShown.current) {
-            notificationShown.current = true;
-            showNotification('error', 'Не удалось загрузить данные', 'Беда!', 5000);
+        if (error && !errorShown.current) {
+            errorShown.current = true;
+            showNotification('error', 'Не удалось загрузить данные', 'Ошибка', 5000);
         }
     }, [error, showNotification]);
 
-    if (isLoading) {
-        return <LoadingSpinner />;
-    }
+    if (isLoading) return <LoadingSpinner />;
+    if (error) return <EmptyListSign sign="Не удалось получить данные" />;
 
     return (
         <div className={styles.photos}>
             <div className={styles.photos__list}>
-                {data.length > 0 ? data.map(photo => (
-                    <AlbumPhoto {...photo}></AlbumPhoto>
-                )) : <EmptyListSign sign={'Список пусть'}></EmptyListSign>}
+                {photos && photos.length > 0 ? (
+                    photos.map((photo) => <AlbumPhoto key={photo.id} {...photo} />)
+                ) : (
+                    <EmptyListSign sign="Список пуст" />
+                )}
             </div>
         </div>
     );
-}
+};

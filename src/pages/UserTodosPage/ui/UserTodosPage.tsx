@@ -1,67 +1,39 @@
-import {useParams} from "react-router-dom";
-import {useCallback, useEffect, useRef, useState} from "react";
+import { useParams } from 'react-router-dom';
+import { useGetTodosByUserIdQuery } from '../../../entities/todo/api/todosApi';
+import { UserTabs } from '../../../widgets/UserTabs/ui/UserTabs';
+import { UserTodo } from '../../../entities/todo/ui/UserTodo';
+import { LoadingSpinner } from '../../../shared/ui/LoadingSpinner/LoadingSpinner';
+import { EmptyListSign } from '../../../shared/ui/EmptyListSign/EmptyListSign';
+import styles from './UserTodosPage.module.css';
 import {useNotification} from "../../../shared/lib/notification/useNotification.ts";
-import {fetchAlbums} from "../../../entities/albums/api/fetchAlbums.ts";
-import {LoadingSpinner} from "../../../shared/ui/LoadingSpinner/LoadingSpinner.tsx";
-import styles from "./UserTodosPage.module.css";
-import {UserTabs} from "../../../widgets/UserTabs/ui/UserTabs.tsx";
-import {UserTodo} from "../../../entities/todo/ui/UserTodo.tsx";
-import type {Todo} from "../../../entities/todo/model/types.ts";
-import {fetchTodos} from "../../../entities/todo/api/fetchTodos.ts";
-import {EmptyListSign} from "../../../shared/ui/EmptyListSign/EmptyListSign.tsx";
+import {useEffect, useRef} from "react";
 
-export const UserTodosPage = ()=> {
-    const params = useParams<{ userId: string }>();
-    const userId = Number(params.userId)
-
-    const [isLoading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
-    const [data, setData] = useState<Todo[]>([]);
-
-    const notificationShown = useRef(false);
+export const UserTodosPage = () => {
+    const { userId } = useParams<{ userId: string }>();
+    const { data: todos, isLoading, error } = useGetTodosByUserIdQuery(Number(userId));
     const { showNotification } = useNotification();
-
-    const fetchDataCallback = useCallback(() => {
-        setLoading(true)
-
-        fetchTodos(userId)
-            .then((result) => {
-                setData(result);
-                setLoading(false);
-            })
-            .catch(() => {
-                setError('Ошибка! Невозможно загрузить данные');
-                setLoading(false);
-            })
-            .finally(() => setLoading(false));
-    }, [fetchAlbums, userId]);
+    const errorShown = useRef(false);
 
     useEffect(() => {
-        fetchDataCallback();
-    }, [fetchDataCallback]);
-
-    useEffect(() => {
-        if (error && !notificationShown.current) {
-            notificationShown.current = true;
-            showNotification('error', 'Не удалось загрузить данные', 'Беда!', 5000);
+        if (error && !errorShown.current) {
+            errorShown.current = true;
+            showNotification('error', 'Не удалось загрузить посты пользователя', 'Ошибка', 5000);
         }
     }, [error, showNotification]);
 
-    if (isLoading) {
-        return <LoadingSpinner />;
-    }
+    if (isLoading) return <LoadingSpinner />;
+    if (error) return <EmptyListSign sign="Не удалось получить данные" />;
 
     return (
         <div className={styles.todo}>
-            <UserTabs userId={userId} />
+            <UserTabs userId={Number(userId)} />
             <div className={styles.todo__list}>
-                {data.length > 0 ? data.map(todo => (
-                    <UserTodo
-                        key={todo.id}
-                        {...todo}
-                    ></UserTodo>
-                )) : <EmptyListSign sign={'Список пуст'}></EmptyListSign>}
+                {todos && todos.length > 0 ? (
+                    todos.map((todo) => <UserTodo key={todo.id} {...todo} />)
+                ) : (
+                    <EmptyListSign sign="Список пуст" />
+                )}
             </div>
         </div>
     );
-}
+};

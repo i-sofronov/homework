@@ -2,7 +2,7 @@ import type {Post} from "../model/types.ts";
 import styles from "./PostCard.module.css"
 import {Button} from "../../../shared/ui/Button/Button.tsx";
 import {useState} from "react";
-import CommentList from "../../../widgets/CommentList/ui/CommentList.tsx";
+import {CommentList} from "../../../widgets/CommentList/ui/CommentList.tsx";
 import {Link} from "react-router-dom";
 
 export const PostCard = ({id, title, body, userId}: Post) => {

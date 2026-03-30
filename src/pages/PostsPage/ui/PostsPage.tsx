@@ -1,5 +1,26 @@
 import {PostList} from "../../../widgets/PostList/ui/PostList.tsx";
-import {withLoading} from "../../../shared/lib/hoc/withLoading.tsx";
-import {fetchPosts} from "../../../entities/post/api/fetchPosts.ts";
+import {useGetPostsQuery} from "../../../entities/post/api/postsApi.ts";
+import {LoadingSpinner} from "../../../shared/ui/LoadingSpinner/LoadingSpinner.tsx";
+import {useEffect, useRef} from "react";
+import {useNotification} from "../../../shared/lib/notification/useNotification.ts";
+import {EmptyListSign} from "../../../shared/ui/EmptyListSign/EmptyListSign.tsx";
 
-export const PostsPage = withLoading(PostList, fetchPosts)
+export const PostsPage = () => {
+    const { data: posts, isLoading, error } = useGetPostsQuery();
+    const { showNotification } = useNotification();
+    const errorShown = useRef(false);
+
+    useEffect(() => {
+        if (error && !errorShown.current) {
+            errorShown.current = true;
+            showNotification('error', 'Не удалось загрузить список постов', 'Ошибка', 5000);
+        }
+    }, [error, showNotification]);
+
+    if (isLoading) return <LoadingSpinner />;
+    if (error) return <EmptyListSign sign="Не удалось получить данные" />;
+
+    return (
+        <PostList data={posts || []}></PostList>
+    )
+}

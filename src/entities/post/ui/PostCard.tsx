@@ -9,7 +9,9 @@ export const PostCard = ({id, title, body, userId}: Post) => {
 
     const [commentsOpen, setCommentsOpen] = useState(false);
 
-    const toggleComments = () => setCommentsOpen(prev => !prev);
+    const toggleComments: React.MouseEventHandler<HTMLButtonElement> = () => {
+        setCommentsOpen(prev => !prev);
+    };
 
     return (
         <div className={styles.post} id={String(id)}>

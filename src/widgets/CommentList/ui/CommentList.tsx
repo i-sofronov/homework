@@ -3,6 +3,7 @@ import { Comment } from '../../../entities/comment/ui/Comment';
 import { EmptyListSign } from '../../../shared/ui/EmptyListSign/EmptyListSign';
 import styles from './CommentList.module.css';
 import {LoadingSpinner} from "../../../shared/ui/LoadingSpinner/LoadingSpinner.tsx";
+import {ItemList} from "../../../shared/ui/ItemList/ui/ItemList.tsx";
 
 export const CommentList = ({ postId }: {postId: number}) => {
     const { data: comments, isLoading, error } = useGetCommentsByPostIdQuery(postId);
@@ -16,9 +17,12 @@ export const CommentList = ({ postId }: {postId: number}) => {
 
     return (
         <div className={styles.comments}>
-            {comments.map((comment) => (
-                <Comment key={comment.id} {...comment} />
-            ))}
+            <ItemList
+                items={comments || []}
+                renderItem={(comment) => <Comment {...comment} />}
+                keyExtractor={(comment) => comment.id}
+                emptyMessage="Список комментариев пуст"
+            />
         </div>
     );
 };

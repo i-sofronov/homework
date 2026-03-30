@@ -1,10 +1,10 @@
 import {PostCard} from "../../../entities/post/ui/PostCard.tsx";
 import type {Post} from "../../../entities/post/model/types.ts";
 import styles from "./PostList.module.css"
-import {Fragment, useCallback, useMemo, useState} from "react";
+import {useCallback, useMemo, useState} from "react";
 import {filterByLength} from "../../../features/PostLengthFilter/lib/filterByLength.ts";
 import {PostLengthFilter} from "../../../features/PostLengthFilter/ui/PostLengthFilter.tsx";
-import {EmptyListSign} from "../../../shared/ui/EmptyListSign/EmptyListSign.tsx";
+import {ItemList} from "../../../shared/ui/ItemList/ui/ItemList.tsx";
 
 interface PostListProps {
     data: Post[] | null;
@@ -42,17 +42,12 @@ export const PostList = ({ data }: PostListProps ) => {
                 </div>
             </div>
 
-            {
-                (filteredPosts && filteredPosts.length > 0) ?
-                    filteredPosts.map(post => (
-                        <Fragment key={post.id}>
-                            <PostCard
-                                {...post}
-                            ></PostCard>
-                        </Fragment>
-                    ))
-                : <EmptyListSign sign={'Список пуст'}></EmptyListSign>
-            }
+            <ItemList
+                items={filteredPosts}
+                renderItem={(post) => <PostCard {...post} />}
+                keyExtractor={(post) => post.id}
+                emptyMessage="Список пуст"
+            />
         </div>
     )
 }

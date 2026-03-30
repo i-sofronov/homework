@@ -1,0 +1,14 @@
+.todo{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.title{
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: capitalize;
+    color:var(--text-color);
+}

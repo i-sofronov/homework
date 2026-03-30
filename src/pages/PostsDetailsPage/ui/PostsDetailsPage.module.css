@@ -1,0 +1,23 @@
+.post{
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+.post__header,
+.post__body{
+    padding: 12px 0;
+}
+
+.post__title{
+    font-size: 21px;
+    font-weight: 500;
+    color: var(--text-color);
+    text-transform: capitalize;
+}
+
+.post__text{
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-color);
+}

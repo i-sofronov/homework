@@ -1,0 +1,12 @@
+.comments{
+    display: flex;
+    gap: 21px 0;
+    flex-wrap: wrap;
+}
+
+.empty{
+    padding: 6px;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: .67;
+}

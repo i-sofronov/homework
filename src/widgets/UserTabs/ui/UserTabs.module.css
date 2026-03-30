@@ -1,0 +1,19 @@
+.tabs{
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    height: fit-content;
+    min-width: 218px;
+    gap: 8px;
+}
+
+a{
+    font-size: 15px;
+    font-weight: 400;
+}
+
+a.active{
+    text-decoration: underline;
+}
